@@ -5,10 +5,7 @@
  */
 class GameState {
   constructor() {
-    const circle = 360;
-    const p1Hue = Math.floor(Math.random() * circle);
-    this.p1Color = `hsl(${p1Hue}, 85%, 50%)`;
-    this.p2Color = `hsl(${(p1Hue + circle / 2) % circle}, 85%, 50%)`;
+    this.generateColors();
 
     const startLife = 40;
     this.p1StartLife = startLife;
@@ -24,6 +21,17 @@ class GameState {
     this.changeTimeout = { 1: null, 2: null };
     this.historyBuffer = { 1: 0, 2: 0 };
     this.historyTimeout = { 1: null, 2: null };
+  }
+
+  /**
+   * Generates new random colors for players, ensuring they are complementary.
+   * Why: Called at start and on reset to refresh visual identity without reload.
+   */
+  generateColors() {
+    const circle = 360;
+    const p1Hue = Math.floor(Math.random() * circle);
+    this.p1Color = `hsl(${p1Hue}, 85%, 50%)`;
+    this.p2Color = `hsl(${(p1Hue + circle / 2) % circle}, 85%, 50%)`;
   }
 
   /**
@@ -90,12 +98,12 @@ class GameState {
   }
 
   reset() {
+    this.generateColors();
     this.p1Life = this.p1StartLife;
     this.p2Life = this.p2StartLife;
     this.history = [];
     this.change = { 1: 0, 2: 0 };
-    this.renderLife();
-    this.renderHistory();
+    this.render();
   }
 
   setStartLife(player, val) {

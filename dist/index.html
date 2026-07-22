@@ -6,17 +6,21 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
+    <!-- viewport-fit=cover: Why: Extends the app into the safe areas of modern mobile screens (notches). -->
     <title>FAB Life Counter</title>
-    <meta name="description" content="A FAB Life Counter" />
+    <meta name="description" content="A premium FAB Life Counter PWA" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#000000" />
-    <script type="module" crossorigin src="/assets/index-Bg3nnfVE.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-0EcVVJJe.css" />
+    <script type="module" crossorigin src="/assets/index-50SAZkI8.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Bvn_gqgB.css">
   </head>
   <body>
     <div id="app">
+      <!-- player-zone: Why: Mirrored layout so players sitting across can both easily read their totals. -->
       <div id="player1" class="player-zone">
+        <div class="player-label">Player 1</div>
         <div class="player-content">
+          <div class="change-indicator" id="p1-change"></div>
           <div class="life-display">
             <button class="adjust-btn minus" data-player="1" data-amount="-1">
               -
@@ -26,9 +30,9 @@
               +
             </button>
           </div>
-          <div class="change-indicator" id="p1-change"></div>
         </div>
       </div>
+      <!-- divider: Why: Central hub for global controls (reset, history, settings) accessible to both players. -->
       <div id="divider">
         <button id="reset-btn" title="Reset Game">
           <svg
@@ -72,6 +76,7 @@
         </button>
       </div>
       <div id="player2" class="player-zone">
+        <div class="player-label">Player 2</div>
         <div class="player-content">
           <div class="change-indicator" id="p2-change"></div>
           <div class="life-display">
@@ -104,11 +109,37 @@
             <button class="close-modal">&times;</button>
           </div>
           <div class="settings-group">
-            <label>Starting Life</label>
+            <label>Player 1 Starting Life</label>
             <div class="starting-life-options">
-              <button class="start-life-btn" data-value="20">20</button>
-              <button class="start-life-btn" data-value="40">40</button>
-              <input type="number" id="custom-life" placeholder="Custom" />
+              <button class="start-life-btn" data-player="1" data-value="20">
+                20
+              </button>
+              <button class="start-life-btn" data-player="1" data-value="40">
+                40
+              </button>
+              <input
+                type="number"
+                class="custom-life"
+                data-player="1"
+                placeholder="Custom"
+              />
+            </div>
+          </div>
+          <div class="settings-group settings-extra">
+            <label>Player 2 Starting Life</label>
+            <div class="starting-life-options">
+              <button class="start-life-btn" data-player="2" data-value="20">
+                20
+              </button>
+              <button class="start-life-btn" data-player="2" data-value="40">
+                40
+              </button>
+              <input
+                type="number"
+                class="custom-life"
+                data-player="2"
+                placeholder="Custom"
+              />
             </div>
           </div>
         </div>
@@ -119,10 +150,10 @@
           <div class="modal-header">
             <h2>Reset Game?</h2>
           </div>
-          <p style="margin-bottom: 2rem; opacity: 0.8">
+          <p class="reset-text">
             This will clear the history and reset both players' life points.
           </p>
-          <div style="display: flex; gap: 1rem">
+          <div class="reset-actions">
             <button id="confirm-reset" class="modal-btn confirm">
               Yes, Reset
             </button>
@@ -131,6 +162,7 @@
         </div>
       </div>
     </div>
+    <!-- Service Worker Registration: Why: Unlocks PWA capabilities like offline support and 'Add to Home Screen'. -->
     <script>
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {
